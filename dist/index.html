@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>DOCXM | Riky Ripaldo</title>
+	<link rel="stylesheet" href="style.css" integrity="sha384-n0QMGnMV2d1lwjK14ULXfK5ClwaPkukwzyeNSGdZdJkSHZPjWPmXZ+L8V4BU1L0p"/>
+	<link rel="modulepreload" href="docm.js" crossorigin="anonymous" integrity="sha384-NYFXgszBkBHQWKIPF4jiMzTIrFKWaIOzY6qtMOaKcEwhqMf3Aw+K4ck3CkzwbfKi">
+	<link rel="preload" href="docm.wasm" crossorigin="anonymous" integrity="sha384-kntF9OKZRg90Vt7aSncr+Mc6RD/nu5hiTms8Q1xqg9pyhlp+syX10SOkggX4RY/T" as="fetch" type="application/wasm">
+</head>
+<body>
+  <!-- Vibe Coding by Riky Ripaldo -->
+
+<script type="module">
+import init, * as bindings from 'docm.js';
+const wasm = await init({ module_or_path: 'docm.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script></body>
+</html>
